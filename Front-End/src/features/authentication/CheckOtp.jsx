@@ -23,15 +23,19 @@ function CheckOtp({ phoneNumber, setStep, getOtpHandler, otpData, time, setTime 
         try {
             const response = await mutateAsync({ phoneNumber, otp })
             toast.success(response.data.data.message)
-            if (response.data.data.user.isActive) {
-                if (response.data.data.user.role == "OWNER") {
-                    navigate("/owner")
-                }
-                if (response.data.data.user.role == "FREELANCER") {
-                    navigate("/freelancer")
-                }
-            } else {
-                return navigate("/complete-profile")
+            if (!response.data.data.user.isActive) return navigate("/complete-profile")
+            if (response.data.data.user.status != 2) {
+                navigate("/")
+                toast("اطلاعات شما در انتظار تاییداست", {
+                    icon: '👏',
+                });
+                return
+            }
+            if (response.data.data.user.role == "OWNER") {
+                navigate("/owner")
+            }
+            if (response.data.data.user.role == "FREELANCER") {
+                navigate("/freelancer")
             }
         } catch (error) {
             toast.error(error.response.data.message)

@@ -4,8 +4,10 @@ import { useMutation } from "@tanstack/react-query";
 import { completeProfile } from "../../services/authServices";
 import toast from "react-hot-toast";
 import Loading from "../../ui/Loading";
+import { useNavigate } from "react-router-dom";
 
 function CompleteProfile() {
+    const navigate = useNavigate();
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [role, setRole] = useState("");
@@ -18,7 +20,19 @@ function CompleteProfile() {
         try {
             const response = await mutateAsync({ name, email, role })
             toast.success(response.data.data.message)
-            console.log(response)
+            if (response.data.data.user.status != 2) {
+                navigate("/")
+                toast("اطلاعات شما در انتظار تاییداست", {
+                    icon: '👏',
+                });
+                return
+            }
+            if (response.data.data.user.role == "OWNER") {
+                navigate("/owner")
+            }
+            if (response.data.data.user.role == "FREELANCER") {
+                navigate("/freelancer")
+            }
         } catch (error) {
             toast.error(error.response.data.message)
         }
