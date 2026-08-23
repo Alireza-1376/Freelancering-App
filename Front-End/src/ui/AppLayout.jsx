@@ -7,8 +7,8 @@ function AppLayout() {
         <div className="grid grid-cols-[15rem_1fr] grid-rows-[auto_1fr] h-screen">
             <Sidebar />
             <Header />
-            <div className="container mx-auto sm:max-w-4xl p-4">
-                <div className="bg-yellow-100">
+            <div className="container mx-auto sm:max-w-6xl overflow-auto p-4">
+                <div className="">
                     <Outlet />
                 </div>
             </div>
