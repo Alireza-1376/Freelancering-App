@@ -8,7 +8,6 @@ import { getOtp } from "../../services/authServices";
 const TIMER = 90;
 
 function AuthContainer() {
-    const [phoneNumber, setPhonenumber] = useState("");
     const [step, setStep] = useState(1);
     const [time, setTime] = useState(TIMER);
 
@@ -16,10 +15,9 @@ function AuthContainer() {
         mutationFn: getOtp
     })
 
-    const getOtpHandler = async (e) => {
-        e.preventDefault()
+    const getOtpHandler = async (phoneNumber) => {
         try {
-            const response = await mutateAsync({ phoneNumber })
+            const response = await mutateAsync(phoneNumber)
             setStep(2)
             setTime(TIMER)
             toast.success(response.data.data.message)
@@ -33,8 +31,8 @@ function AuthContainer() {
 
     function renderSteps(step) {
         switch (step) {
-            case 1: return <SendOtpForm phoneNumber={phoneNumber} setPhonenumber={setPhonenumber} getOtpHandler={getOtpHandler} isPending={isPending} />
-            case 2: return <CheckOtp phoneNumber={phoneNumber} setStep={setStep} getOtpHandler={getOtpHandler} otpData={data} time={time} setTime={setTime} />
+            case 1: return <SendOtpForm getOtpHandler={getOtpHandler} isPending={isPending} />
+            case 2: return <CheckOtp phoneNumber={data.data.data.phoneNumber} setStep={setStep} getOtpHandler={getOtpHandler} otpData={data} time={time} setTime={setTime} />
             default: return null
         }
     }

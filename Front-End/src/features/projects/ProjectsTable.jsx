@@ -10,10 +10,12 @@ import { IoTrashOutline } from "react-icons/io5";
 import Modal from "../../ui/Modal";
 import ConfirmDelete from "../../ui/ConfirmDelete";
 import useDeleteOwnerProject from "./useDeleteOwnerProject";
+import CreateProjectForm from "./CreateProjectForm";
 
 function ProjectsTable() {
     const [editProjectId, setEditProjectId] = useState(null);
     const [deleteProjectId, setDeleteProjectId] = useState(null);
+    const [addProject, setAddProject] = useState(false)
     const { isLoading, data } = useOwnerProjects()
     const projects = data?.data.projects
 
@@ -22,96 +24,112 @@ function ProjectsTable() {
     if (isLoading) {
         return <Loading height={60} width={60} />
     }
-    if (projects.length == 0) {
+    if (projects?.length == 0) {
         return <h2>پروژه ای یافت نشد</h2>
     }
+
     return (
-        <Table>
-            <Table.Header>
-                <Table.RowHead>
-                    <th className="p-4 font-medium text-center">#</th>
-                    <th className="p-4 font-medium text-center">عنوان پروژه</th>
-                    <th className="p-4 font-medium text-center">دسته‌بندی</th>
-                    <th className="p-4 font-medium text-center">بودجه</th>
-                    <th className="p-4 font-medium text-center">ددلاین</th>
-                    <th className="p-4 font-medium text-center">تگ‌ها</th>
-                    <th className="p-4 font-medium text-center">فریلنسر</th>
-                    <th className="p-4 font-medium text-center">وضعیت</th>
-                    <th className="p-4 font-medium text-center">عملیات</th>
-                </Table.RowHead>
-            </Table.Header>
-            <Table.Body>
-                {projects.map((project, index) => (
-                    <Table.RowBody key={project._id}>
-                        <td className="p-4 text-gray-400 text-center">{index + 1}</td>
-                        <td className="p-4 font-medium text-gray-800 text-center">{shortenText(project.title, 30)}</td>
-                        <td className="p-4 text-gray-600 text-center">{project.category.title}</td>
-                        <td className="p-4 text-gray-800 text-center">{toFarsiNumber(project.budget)}</td>
-                        <td className="p-4 text-gray-600 text-center">{toLocalDateShort(project.deadline)}</td>
-                        <td className="p-4 text-center">
-                            <div className="flex flex-wrap justify-center gap-1.5">
-                                {project.tags.map((tag) => (
-                                    <span
-                                        key={tag}
-                                        className="rounded-full bg-primary-100/50 px-2.5 py-0.5 text-xs text-primary-600"
-                                    >
-                                        {tag}
-                                    </span>
-                                ))}
-                            </div>
-                        </td>
-                        <td className="p-4">
-                            <div className="flex items-center justify-center gap-2">
-                                <span className="text-gray-700 text-sm">{project.freelancer?.name || "-"}</span>
-                            </div>
-                        </td>
-                        <td className="p-4 text-center">
-                            <span
-                                className={`inline-block rounded-full px-3 py-1 text-xs font-medium`}
-                            >
-                                {project.status == "OPEN" ? <span className="bg-success text-white px-2 rounded-full">باز</span> : <span className="bg-error text-white px-2 rounded-full">بسته</span>}
-                            </span>
-                        </td>
-                        <td className="p-4">
-                            <div className="flex items-center justify-center gap-2 text-primary-800">
-                                <>
-                                    <button onClick={() => { setEditProjectId(project._id) }} className="cursor-pointer">
-                                        <CiEdit size={22} />
-                                    </button>
-                                    <Modal
-                                        open={editProjectId == project._id}
-                                        title={`ویرایش ${project.title}`}
-                                        close={() => { setEditProjectId(null) }}>ویرایش اطلاعات پروژه</Modal>
-                                </>
-                                <>
-                                    <button onClick={() => { setDeleteProjectId(project._id) }} className="cursor-pointer text-error">
-                                        <IoTrashOutline size={20} />
-                                    </button>
-                                    <Modal
-                                        open={deleteProjectId == project._id}
-                                        title={`حذف ${project.title}`}
-                                        close={() => { setDeleteProjectId(null) }}>
-                                        <ConfirmDelete
-                                            title={project.title}
-                                            onConfirm={() => {
-                                                mutateAsync(project._id, {
-                                                    onSuccess: () => {
-                                                        setDeleteProjectId(null)
-                                                    }
-                                                })
-                                            }}
-                                            onClose={() => { setDeleteProjectId(null) }}
-                                        />
-                                    </Modal>
-                                </>
-                            </div>
-                        </td>
-                    </Table.RowBody>
-                ))}
-            </Table.Body>
-        </Table>
-
-
+        <>
+            <div className="flex items-center justify-between mb-8">
+                <h2 className="text-lg font-Vazir-Bold">پروژه های شما</h2>
+                <div>
+                    <button onClick={(e) => { e.stopPropagation(); setAddProject(true) }} className="flex items-center gap-2 bg-primary-900 text-white px-4 py-1 rounded-md hover:shadow-lg hover:shadow-primary-200 cursor-pointer transition-all duration-200">
+                        <span className="text-2xl">+</span>
+                        <span>اضافه کردن پروژه</span>
+                    </button>
+                    <Modal
+                        open={addProject}
+                        title="اضافه کردن پروژه جدید"
+                        close={() => { setAddProject(false) }}>
+                        <CreateProjectForm />
+                    </Modal>
+                </div>
+            </div>
+            <Table>
+                <Table.Header>
+                    <Table.RowHead>
+                        <th className="p-4 font-medium text-center">#</th>
+                        <th className="p-4 font-medium text-center">عنوان پروژه</th>
+                        <th className="p-4 font-medium text-center">دسته‌بندی</th>
+                        <th className="p-4 font-medium text-center">بودجه</th>
+                        <th className="p-4 font-medium text-center">ددلاین</th>
+                        <th className="p-4 font-medium text-center">تگ‌ها</th>
+                        <th className="p-4 font-medium text-center">فریلنسر</th>
+                        <th className="p-4 font-medium text-center">وضعیت</th>
+                        <th className="p-4 font-medium text-center">عملیات</th>
+                    </Table.RowHead>
+                </Table.Header>
+                <Table.Body>
+                    {projects?.map((project, index) => (
+                        <Table.RowBody key={project._id}>
+                            <td className="p-4 text-gray-400 text-center">{index + 1}</td>
+                            <td className="p-4 font-medium text-gray-800 text-center">{shortenText(project.title, 30)}</td>
+                            <td className="p-4 text-gray-600 text-center">{project.category.title}</td>
+                            <td className="p-4 text-gray-800 text-center">{toFarsiNumber(project.budget)}</td>
+                            <td className="p-4 text-gray-600 text-center">{toLocalDateShort(project.deadline)}</td>
+                            <td className="p-4 text-center">
+                                <div className="flex flex-wrap justify-center gap-1.5">
+                                    {project.tags.map((tag) => (
+                                        <span
+                                            key={tag}
+                                            className="rounded-full bg-primary-100/50 px-2.5 py-0.5 text-xs text-primary-600"
+                                        >
+                                            {tag}
+                                        </span>
+                                    ))}
+                                </div>
+                            </td>
+                            <td className="p-4">
+                                <div className="flex items-center justify-center gap-2">
+                                    <span className="text-gray-700 text-sm">{project.freelancer?.name || "-"}</span>
+                                </div>
+                            </td>
+                            <td className="p-4 text-center">
+                                <span
+                                    className={`inline-block rounded-full px-3 py-1 text-xs font-medium`}
+                                >
+                                    {project.status == "OPEN" ? <span className="bg-success text-white px-2 rounded-full">باز</span> : <span className="bg-error text-white px-2 rounded-full">بسته</span>}
+                                </span>
+                            </td>
+                            <td className="p-4">
+                                <div className="flex items-center justify-center gap-2 text-primary-800">
+                                    <>
+                                        <button onClick={(e) => { e.stopPropagation(); setEditProjectId(project._id) }} className="cursor-pointer">
+                                            <CiEdit size={22} />
+                                        </button>
+                                        <Modal
+                                            open={editProjectId == project._id}
+                                            title={`ویرایش ${project.title}`}
+                                            close={() => { setEditProjectId(null) }}>ویرایش اطلاعات پروژه</Modal>
+                                    </>
+                                    <>
+                                        <button onClick={(e) => { e.stopPropagation(); setDeleteProjectId(project._id) }} className="cursor-pointer text-error">
+                                            <IoTrashOutline size={20} />
+                                        </button>
+                                        <Modal
+                                            open={deleteProjectId == project._id}
+                                            title={`حذف ${project.title}`}
+                                            close={() => { setDeleteProjectId(null) }}>
+                                            <ConfirmDelete
+                                                title={project.title}
+                                                onConfirm={() => {
+                                                    mutateAsync(project._id, {
+                                                        onSuccess: () => {
+                                                            setDeleteProjectId(null)
+                                                        }
+                                                    })
+                                                }}
+                                                onClose={() => { setDeleteProjectId(null) }}
+                                            />
+                                        </Modal>
+                                    </>
+                                </div>
+                            </td>
+                        </Table.RowBody>
+                    ))}
+                </Table.Body>
+            </Table>
+        </>
     );
 
 }
