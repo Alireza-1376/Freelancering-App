@@ -137,7 +137,7 @@ function CreateProjectForm({ close, projectToEdit }) {
                             <DatePick formik={formik} editId={editId} />
                         </div>
                         <div>
-                            {isPending ? <Loading width={50} height={20} /> : <button type="submit" className="bg-primary-700 text-white w-full p-2 rounded-lg cursor-pointer font-Vazir-Bold hover:shadow-lg hover:shadow-primary-200 transition-all duration-300">تایید</button>}
+                            {isPending || isEditPending ? <Loading width={50} height={20} /> : <button type="submit" className="bg-primary-700 text-white w-full p-2 rounded-lg cursor-pointer font-Vazir-Bold hover:shadow-lg hover:shadow-primary-200 transition-all duration-300">تایید</button>}
                         </div>
                     </Form>
                 )

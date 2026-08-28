@@ -11,6 +11,7 @@ import Modal from "../../ui/Modal";
 import ConfirmDelete from "../../ui/ConfirmDelete";
 import useDeleteOwnerProject from "./useDeleteOwnerProject";
 import CreateProjectForm from "./CreateProjectForm";
+import StatusToggle from "./StatusToggle";
 
 function ProjectsTable() {
     const [editProjectId, setEditProjectId] = useState(null);
@@ -88,7 +89,7 @@ function ProjectsTable() {
                                 <span
                                     className={`inline-block rounded-full px-3 py-1 text-xs font-medium`}
                                 >
-                                    {project.status == "OPEN" ? <span className="bg-success text-white px-2 rounded-full">باز</span> : <span className="bg-error text-white px-2 rounded-full">بسته</span>}
+                                    <StatusToggle project={project} />
                                 </span>
                             </td>
                             <td className="p-4">

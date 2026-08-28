@@ -8,7 +8,7 @@ function Loading({ width, height }) {
             radius={9}
             color="#6e8aff"
             ariaLabel="three-dots-loading"
-            wrapperStyle={{ margin: '20px' , display:"flex" , justifyContent:"center"}}
+            wrapperStyle={{ display:"flex" , justifyContent:"center"}}
             wrapperClass="custom-loader"
             visible={true}
         />

@@ -15,3 +15,7 @@ export const addProject = (data) => {
 export const editProject = ({ id, data }) => {
     return http.patch(`/project/update/${id}`, data).then(data => data.data)
 }
+
+export const toggleStatus = ({ id, data }) => {
+    return http.patch(`/project/${id}`, data).then(data => data.data)
+}
