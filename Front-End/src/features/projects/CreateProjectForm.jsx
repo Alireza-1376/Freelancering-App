@@ -5,8 +5,33 @@ import * as Yup from 'yup';
 import SelectCategory from "./SelectCategory";
 import ProjectTags from "../../ui/ProjectTags";
 import DatePick from "../../ui/DatePicker";
+import useCategories from "./useCategories";
+import useAddProject from "./useAddProject";
+import Loading from "../../ui/Loading";
+import { useEffect, useState } from "react";
+import useEditProject from "./useEditProject";
 
-function CreateProjectForm() {
+function CreateProjectForm({ close, projectToEdit }) {
+    const { data, isLoading } = useCategories()
+    const { isPending, mutate } = useAddProject()
+    const { isEditPending, editMutate } = useEditProject()
+    const [reInitialValue, setReInitialValues] = useState(null)
+    const editId = projectToEdit && projectToEdit._id;
+
+    useEffect(() => {
+        if (projectToEdit) {
+            const data = {
+                title: projectToEdit.title,
+                description: projectToEdit.description,
+                budget: projectToEdit.budget,
+                category: projectToEdit.category._id,
+                tags: projectToEdit.tags,
+                deadline: projectToEdit.deadline,
+            }
+            setReInitialValues(data)
+        }
+    }, [])
+
     const initialValues = {
         title: "",
         description: "",
@@ -20,18 +45,33 @@ function CreateProjectForm() {
         description: Yup.string().required("لطفا توضیحات پروژه را وارد کنید").min(5, "حداقل 5 کاراکتر را وارد کنید"),
         budget: Yup.string().required("لطفا بودجه پیشنهادی را وارد کنید"),
         category: Yup.string().required("لطفا دسته بندی را وارد کنید"),
-        tags: Yup.array().min(1, "حداقل یک تگ را وارد کنید").required("اجباری"),
-        deadline: Yup.string().required("لطفا ددلاین را انتخاب کنید")
     })
-    const onSubmit = (values) => {
-        console.log(values)
+
+
+    const onSubmit = (values, props) => {
+        if (editId) {
+            editMutate({ id: editId, data: values }, {
+                onSuccess: () => {
+                    close()
+                    props.resetForm()
+                }
+            })
+        } else {
+            mutate(values, {
+                onSuccess: () => {
+                    close()
+                    props.resetForm()
+                }
+            })
+        }
     }
 
     return (
         <Formik
             onSubmit={onSubmit}
-            initialValues={initialValues}
+            initialValues={reInitialValue || initialValues}
             validationSchema={validationSchema}
+            enableReinitialize
         >
             {formik => {
                 return (
@@ -86,19 +126,18 @@ function CreateProjectForm() {
                                 }
                                 formik={formik}
                                 name="category"
+                                categories={data ? data.data.categories : []}
                             />
                             <InputError name="category" />
                         </div>
                         <div>
                             <ProjectTags formik={formik} />
-                            <InputError name="tags" />
                         </div>
                         <div>
-                            <DatePick formik={formik}/>
-                            <InputError name="deadline" />
+                            <DatePick formik={formik} editId={editId} />
                         </div>
                         <div>
-                            <button type="submit" className="bg-primary-700 text-white w-full p-2 rounded-lg cursor-pointer font-Vazir-Bold hover:shadow-lg hover:shadow-primary-200 transition-all duration-300">تایید</button>
+                            {isPending ? <Loading width={50} height={20} /> : <button type="submit" className="bg-primary-700 text-white w-full p-2 rounded-lg cursor-pointer font-Vazir-Bold hover:shadow-lg hover:shadow-primary-200 transition-all duration-300">تایید</button>}
                         </div>
                     </Form>
                 )

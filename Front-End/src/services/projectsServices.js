@@ -7,3 +7,11 @@ export const getOwnerProjects = () => {
 export const deleteOwnerProject = (id) => {
     return http.delete(`/project/${id}`).then(data => data.data)
 }
+
+export const addProject = (data) => {
+    return http.post("/project/add", data).then(data => data.data)
+}
+
+export const editProject = ({ id, data }) => {
+    return http.patch(`/project/update/${id}`, data).then(data => data.data)
+}

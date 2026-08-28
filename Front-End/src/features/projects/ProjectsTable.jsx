@@ -17,14 +17,14 @@ function ProjectsTable() {
     const [deleteProjectId, setDeleteProjectId] = useState(null);
     const [addProject, setAddProject] = useState(false)
     const { isLoading, data } = useOwnerProjects()
-    const projects = data?.data.projects
+    const projects = data ? data.data.projects : []
 
     const { mutateAsync, isPending } = useDeleteOwnerProject()
 
     if (isLoading) {
         return <Loading height={60} width={60} />
     }
-    if (projects?.length == 0) {
+    if (projects.length == 0) {
         return <h2>پروژه ای یافت نشد</h2>
     }
 
@@ -41,7 +41,7 @@ function ProjectsTable() {
                         open={addProject}
                         title="اضافه کردن پروژه جدید"
                         close={() => { setAddProject(false) }}>
-                        <CreateProjectForm />
+                        <CreateProjectForm close={() => { setAddProject(false) }} />
                     </Modal>
                 </div>
             </div>
@@ -60,7 +60,7 @@ function ProjectsTable() {
                     </Table.RowHead>
                 </Table.Header>
                 <Table.Body>
-                    {projects?.map((project, index) => (
+                    {projects.map((project, index) => (
                         <Table.RowBody key={project._id}>
                             <td className="p-4 text-gray-400 text-center">{index + 1}</td>
                             <td className="p-4 font-medium text-gray-800 text-center">{shortenText(project.title, 30)}</td>
@@ -81,7 +81,7 @@ function ProjectsTable() {
                             </td>
                             <td className="p-4">
                                 <div className="flex items-center justify-center gap-2">
-                                    <span className="text-gray-700 text-sm">{project.freelancer?.name || "-"}</span>
+                                    <span className="text-gray-700 text-sm">{project.freelancer ? project.freelancer.name : "-"}</span>
                                 </div>
                             </td>
                             <td className="p-4 text-center">
@@ -100,7 +100,9 @@ function ProjectsTable() {
                                         <Modal
                                             open={editProjectId == project._id}
                                             title={`ویرایش ${project.title}`}
-                                            close={() => { setEditProjectId(null) }}>ویرایش اطلاعات پروژه</Modal>
+                                            close={() => { setEditProjectId(null) }}>
+                                            <CreateProjectForm projectToEdit={project} close={() => { setEditProjectId(null) }} />
+                                        </Modal>
                                     </>
                                     <>
                                         <button onClick={(e) => { e.stopPropagation(); setDeleteProjectId(project._id) }} className="cursor-pointer text-error">

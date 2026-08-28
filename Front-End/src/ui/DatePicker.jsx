@@ -4,12 +4,12 @@ import persian_fa from "react-date-object/locales/persian_fa"
 import { useState } from "react";
 const DatePicker = DatePickerModule.default;
 
-function DatePick({ formik }) {
-    const [date, setDate] = useState(formik.values.deadline);
+function DatePick({ formik, editId }) {
+    const [date, setDate] = useState(new Date())
     const handleChange = (value) => {
+        setDate(value)
         const jsDate = value?.toDate().toISOString();
         formik.setFieldValue("deadline", jsDate)
-
     };
 
     return (
@@ -17,7 +17,7 @@ function DatePick({ formik }) {
             <label className="block text-sm">ددلاین <span className="text-error">*</span></label>
             <DatePicker
                 inputClass="w-full outline-0 border border-secondary-200 p-2 rounded-xl"
-                value={date}
+                value={editId ? new Date(formik.values.deadline) : date}
                 onChange={handleChange}
                 calendar={persian}
                 locale={persian_fa}
