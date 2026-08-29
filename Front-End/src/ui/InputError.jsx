@@ -4,7 +4,7 @@ function InputError({ name }) {
     return (
         <ErrorMessage name={name}>
             {error => {
-                return <p className="text-sm text-error">{error}</p>
+                return <p className="text-sm text-error text-start">{error}</p>
             }}
         </ErrorMessage>
     )

@@ -2,7 +2,7 @@ import { IoCloseOutline } from "react-icons/io5";
 import useClickOutside from "../hooks/useClickOutside";
 function Modal({ open, title, close, children }) {
     const { ref } = useClickOutside(close)
-
+    
     return (
         <div>
             {open &&

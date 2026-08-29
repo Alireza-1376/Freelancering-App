@@ -19,3 +19,7 @@ export const editProject = ({ id, data }) => {
 export const toggleStatus = ({ id, data }) => {
     return http.patch(`/project/${id}`, data).then(data => data.data)
 }
+
+export const getSingleProject = (id) => {
+    return http.get(`/project/${id}`).then(data => data.data)
+}

@@ -2,7 +2,6 @@ import { Form, Formik } from "formik";
 import Input from "../../ui/Input";
 import InputError from "../../ui/InputError";
 import * as Yup from 'yup';
-import SelectCategory from "./SelectCategory";
 import ProjectTags from "../../ui/ProjectTags";
 import DatePick from "../../ui/DatePicker";
 import useCategories from "./useCategories";
@@ -10,6 +9,7 @@ import useAddProject from "./useAddProject";
 import Loading from "../../ui/Loading";
 import { useEffect, useState } from "react";
 import useEditProject from "./useEditProject";
+import Select from "../../ui/Select";
 
 function CreateProjectForm({ close, projectToEdit }) {
     const { data, isLoading } = useCategories()
@@ -118,7 +118,7 @@ function CreateProjectForm({ close, projectToEdit }) {
                             <InputError name="budget" />
                         </div>
                         <div>
-                            <SelectCategory
+                            <Select
                                 title={
                                     <>
                                         دسته بندی <span className="text-red-500">*</span>
@@ -126,7 +126,8 @@ function CreateProjectForm({ close, projectToEdit }) {
                                 }
                                 formik={formik}
                                 name="category"
-                                categories={data ? data.data.categories : []}
+                                data={data ? data.data.categories : []}
+                                defaultOption="انتخاب دسته بندی"
                             />
                             <InputError name="category" />
                         </div>

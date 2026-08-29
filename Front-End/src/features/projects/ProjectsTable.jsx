@@ -6,12 +6,13 @@ import toFarsiNumber from "../../utils/toFarsiNumber";
 import toLocalDateShort from "../../utils/toLocalDateShort";
 import useOwnerProjects from "./useOwnerProjects";
 import { CiEdit } from "react-icons/ci";
-import { IoTrashOutline } from "react-icons/io5";
+import { IoEye, IoTrashOutline } from "react-icons/io5";
 import Modal from "../../ui/Modal";
 import ConfirmDelete from "../../ui/ConfirmDelete";
 import useDeleteOwnerProject from "./useDeleteOwnerProject";
 import CreateProjectForm from "./CreateProjectForm";
 import StatusToggle from "./StatusToggle";
+import { Link } from "react-router-dom"
 
 function ProjectsTable() {
     const [editProjectId, setEditProjectId] = useState(null);
@@ -58,6 +59,7 @@ function ProjectsTable() {
                         <th className="p-4 font-medium text-center">فریلنسر</th>
                         <th className="p-4 font-medium text-center">وضعیت</th>
                         <th className="p-4 font-medium text-center">عملیات</th>
+                        <th className="p-4 font-medium text-center">درخواست ها</th>
                     </Table.RowHead>
                 </Table.Header>
                 <Table.Body>
@@ -127,6 +129,11 @@ function ProjectsTable() {
                                         </Modal>
                                     </>
                                 </div>
+                            </td>
+                            <td className="">
+                                <Link to={project._id}>
+                                    <IoEye className="w-5 h-5 mx-auto text-primary-800" />
+                                </Link>
                             </td>
                         </Table.RowBody>
                     ))}

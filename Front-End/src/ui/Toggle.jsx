@@ -17,4 +17,4 @@ function Toggle({enabled , toggleHandler}) {
     )
 }
 
-export default Toggle
+export default Toggle ;

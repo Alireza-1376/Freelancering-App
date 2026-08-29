@@ -9,8 +9,7 @@ import Home from "./pages/Home";
 import AppLayout from "./ui/AppLayout";
 import Owner from "./pages/OwnerDashboard";
 import Projects from "./pages/projects";
-import Project from "./pages/project";
-
+import Project from "./pages/Project";
 
 
 const queryClient = new QueryClient()
