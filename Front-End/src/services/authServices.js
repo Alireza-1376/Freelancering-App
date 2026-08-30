@@ -13,5 +13,9 @@ export const completeProfile = (data) => {
 }
 
 export const getUser = () => {
-    return http.get("/user/profile")
+    return http.get("/user/profile").then((data) => data.data.data)
+}
+
+export const logout = () => {
+    return http.post("user/logout").then((data) => data.data)
 }

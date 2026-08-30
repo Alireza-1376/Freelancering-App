@@ -74,11 +74,11 @@ function CompleteProfile() {
                             <div className="flex justify-center gap-8 mt-4 mb-2">
                                 <div className="flex items-center gap-2">
                                     <input value="OWNER" onChange={(e) => { formik.setFieldValue("role", e.target.value) }} className="cursor-pointer w-4.5 h-4.5" type="radio" id="OWNER" name="role" />
-                                    <label htmlFor="OWNER" className="cursor-pointer">کارفرما</label>
+                                    <label htmlFor="OWNER" className="cursor-pointer dark:text-secondary-50">کارفرما</label>
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <input value="FREELANCER" onChange={(e) => { formik.setFieldValue("role", e.target.value) }} className="cursor-pointer w-4.5 h-4.5" type="radio" id="FREELANCER" name="role" />
-                                    <label htmlFor="FREELANCER" className="cursor-pointer">فریلنسر</label>
+                                    <label htmlFor="FREELANCER" className="cursor-pointer dark:text-secondary-50">فریلنسر</label>
                                 </div>
                             </div>
                             <InputError name="role" />

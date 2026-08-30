@@ -26,24 +26,24 @@ function ProjectProposals({ proposals }) {
         <Table>
             <Table.Header>
                 <Table.RowHead>
-                    <th className="p-4 font-medium text-center">#</th>
-                    <th className="p-4 font-medium text-center">فریلنسر</th>
-                    <th className="p-4 font-medium text-center">توضیحات</th>
-                    <th className="p-4 font-medium text-center">زمان تحویل</th>
-                    <th className="p-4 font-medium text-center">هزینه</th>
-                    <th className="p-4 font-medium text-center">وضعیت</th>
-                    <th className="p-4 font-medium text-center">عملیات</th>
+                    <th className="p-4 font-medium text-center dark:text-secondary-50">#</th>
+                    <th className="p-4 font-medium text-center dark:text-secondary-50">فریلنسر</th>
+                    <th className="p-4 font-medium text-center dark:text-secondary-50">توضیحات</th>
+                    <th className="p-4 font-medium text-center dark:text-secondary-50">زمان تحویل</th>
+                    <th className="p-4 font-medium text-center dark:text-secondary-50">هزینه</th>
+                    <th className="p-4 font-medium text-center dark:text-secondary-50">وضعیت</th>
+                    <th className="p-4 font-medium text-center dark:text-secondary-50">عملیات</th>
                 </Table.RowHead>
             </Table.Header>
             <Table.Body>
                 {proposals && proposals.map((proposal, index) => (
                     <Table.RowBody key={proposal._id}>
-                        <td className="p-4 text-gray-400 text-center">{index + 1}</td>
-                        <td className="p-4 text-gray-600 text-center">{proposal.user.name}</td>
-                        <td className="p-4 font-medium text-gray-800 text-center">{shortenText(proposal.description, 30)}</td>
-                        <td className="p-4 text-gray-800 text-center">{proposal.duration}</td>
-                        <td className="p-4 text-gray-600 text-center">{toFarsiNumber(proposal.price)}</td>
-                        <td className={`p-4 text-white text-center w-32`}>
+                        <td className="p-4 text-gray-400 text-center dark:text-secondary-50">{index + 1}</td>
+                        <td className="p-4 text-gray-600 text-center dark:text-secondary-50">{proposal.user.name}</td>
+                        <td className="p-4 font-medium text-gray-800 text-center dark:text-secondary-50">{shortenText(proposal.description, 30)}</td>
+                        <td className="p-4 text-gray-800 text-center dark:text-secondary-50">{proposal.duration}</td>
+                        <td className="p-4 text-gray-600 text-center dark:text-secondary-50">{toFarsiNumber(proposal.price)}</td>
+                        <td className={`p-4 text-white text-center w-32 dark:text-secondary-50`}>
                             <span className={`${STATUS[proposal.status].className} px-2 rounded-full`}>
                                 {STATUS[proposal.status].title}
                             </span>

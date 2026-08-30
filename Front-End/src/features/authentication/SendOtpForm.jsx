@@ -21,7 +21,7 @@ function SendOtpForm({ getOtpHandler, isPending }) {
             initialValues={initialValues}
             validationSchema={validationSchema}
         >
-            <div className="w-full sm:max-w-md mx-auto pt-10 px-4 sm:px-0">
+            <div className=" sm:max-w-md mx-auto pt-10 px-4 sm:px-0">
                 <Form className="space-y-6">
                     <div className="mb-4">
                         <Input name="phoneNumber" type="text" title="شماره موبایل" id="phoneNumber" />

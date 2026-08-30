@@ -53,9 +53,9 @@ function CheckOtp({ phoneNumber, setStep, getOtpHandler, otpData, time, setTime 
     }, [time])
 
     return (
-        <div className="w-full space-y-4 sm:max-w-md mx-auto pt-10 px-4 sm:px-0">
+        <div className="w-full space-y-4 sm:max-w-md mx-auto pt-10 px-4 sm:px-0 dark:text-secondary-50">
             <div>
-                <HiArrowRight onClick={() => { setStep(1) }} className="text-secondary-600 cursor-pointer" size={24} />
+                <HiArrowRight onClick={() => { setStep(1) }} className="text-secondary-600 dark:text-secondary-50 cursor-pointer" size={24} />
             </div>
             <div>
                 {otpData && <div className="flex items-center gap-2">
@@ -66,7 +66,7 @@ function CheckOtp({ phoneNumber, setStep, getOtpHandler, otpData, time, setTime 
                 </div>}
             </div>
             <div className="">
-                {time > 0 ? <p className="text-secondary-600">{time} ثانیه تا ارسال مجدد کد تایید</p> : <burron onClick={getOtpHandler} className="text-secondary-600 cursor-pointer">ارسال مجدد کد تایید</burron>}
+                {time > 0 ? <p className="text-secondary-600 dark:text-secondary-50">{time} ثانیه تا ارسال مجدد کد تایید</p> : <burron onClick={getOtpHandler} className="text-secondary-600 cursor-pointer">ارسال مجدد کد تایید</burron>}
             </div>
             <form className="space-y-6" onSubmit={checkOtpHandler}>
                 <div className="space-y-6">

@@ -22,8 +22,8 @@ function ProjectTags({ formik }) {
 
     return (
         <div className="flex flex-col gap-2 ">
-            <label className={`block text-sm`} htmlFor="tags">تگ <span className="text-error">*</span></label>
-            <input value={inputValue} name="tags" type="text" id="tags" onKeyDown={handleKeyDown} onChange={(e) => { setInputValue(e.target.value) }} className="bg-white w-full border border-gray-200 p-2 rounded-xl outline-0 focus:shadow-lg focus:shadow-primary-200 transition-all duration-300" />
+            <label className={`block text-sm dark:text-secondary-50`} htmlFor="tags">تگ <span className="text-error ">*</span></label>
+            <input value={inputValue} name="tags" type="text" id="tags" onKeyDown={handleKeyDown} onChange={(e) => { setInputValue(e.target.value) }} className="bg-white dark:bg-inherit dark:text-secondary-50 w-full border border-gray-200 p-2 rounded-xl outline-0 focus:shadow-lg focus:shadow-primary-200 transition-all duration-300" />
             <div className="flex items-center gap-1 w-full flex-wrap">
                 {formik.values.tags.map((tag, index) => {
                     return (

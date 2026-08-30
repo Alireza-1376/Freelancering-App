@@ -14,9 +14,9 @@ function DatePick({ formik, editId }) {
 
     return (
         <div className="flex flex-col gap-1 mb-1">
-            <label className="block text-sm">ددلاین <span className="text-error">*</span></label>
+            <label className="block text-sm dark:text-secondary-50">ددلاین <span className="text-error">*</span></label>
             <DatePicker
-                inputClass="w-full outline-0 border border-secondary-200 p-2 rounded-xl"
+                inputClass="w-full outline-0 border border-secondary-200 p-2 rounded-xl dark:text-secondary-50"
                 value={editId ? new Date(formik.values.deadline) : date}
                 onChange={handleChange}
                 calendar={persian}

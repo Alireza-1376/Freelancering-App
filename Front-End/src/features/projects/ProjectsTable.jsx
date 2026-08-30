@@ -35,7 +35,7 @@ function ProjectsTable() {
             <div className="flex items-center justify-between mb-8">
                 <h2 className="text-lg font-Vazir-Bold">پروژه های شما</h2>
                 <div>
-                    <button onClick={(e) => { e.stopPropagation(); setAddProject(true) }} className="flex items-center gap-2 bg-primary-900 text-white px-4 py-1 rounded-md hover:shadow-lg hover:shadow-primary-200 cursor-pointer transition-all duration-200">
+                    <button onClick={(e) => { e.stopPropagation(); setAddProject(true) }} className="flex items-center gap-2 bg-primary-900 dark:text-secondary-50 text-white px-4 py-1 rounded-md hover:shadow-lg hover:shadow-primary-200 cursor-pointer transition-all duration-200">
                         <span className="text-2xl">+</span>
                         <span>اضافه کردن پروژه</span>
                     </button>
@@ -50,32 +50,32 @@ function ProjectsTable() {
             <Table>
                 <Table.Header>
                     <Table.RowHead>
-                        <th className="p-4 font-medium text-center">#</th>
-                        <th className="p-4 font-medium text-center">عنوان پروژه</th>
-                        <th className="p-4 font-medium text-center">دسته‌بندی</th>
-                        <th className="p-4 font-medium text-center">بودجه</th>
-                        <th className="p-4 font-medium text-center">ددلاین</th>
-                        <th className="p-4 font-medium text-center">تگ‌ها</th>
-                        <th className="p-4 font-medium text-center">فریلنسر</th>
-                        <th className="p-4 font-medium text-center">وضعیت</th>
-                        <th className="p-4 font-medium text-center">عملیات</th>
-                        <th className="p-4 font-medium text-center">درخواست ها</th>
+                        <th className="p-4 font-medium text-center dark:text-secondary-50">#</th>
+                        <th className="p-4 font-medium text-center dark:text-secondary-50">عنوان پروژه</th>
+                        <th className="p-4 font-medium text-center dark:text-secondary-50">دسته‌بندی</th>
+                        <th className="p-4 font-medium text-center dark:text-secondary-50">بودجه</th>
+                        <th className="p-4 font-medium text-center dark:text-secondary-50">ددلاین</th>
+                        <th className="p-4 font-medium text-center dark:text-secondary-50">تگ‌ها</th>
+                        <th className="p-4 font-medium text-center dark:text-secondary-50">فریلنسر</th>
+                        <th className="p-4 font-medium text-center dark:text-secondary-50">وضعیت</th>
+                        <th className="p-4 font-medium text-center dark:text-secondary-50">عملیات</th>
+                        <th className="p-4 font-medium text-center dark:text-secondary-50">درخواست ها</th>
                     </Table.RowHead>
                 </Table.Header>
                 <Table.Body>
                     {projects.map((project, index) => (
                         <Table.RowBody key={project._id}>
-                            <td className="p-4 text-gray-400 text-center">{index + 1}</td>
-                            <td className="p-4 font-medium text-gray-800 text-center">{shortenText(project.title, 30)}</td>
-                            <td className="p-4 text-gray-600 text-center">{project.category.title}</td>
-                            <td className="p-4 text-gray-800 text-center">{toFarsiNumber(project.budget)}</td>
-                            <td className="p-4 text-gray-600 text-center">{toLocalDateShort(project.deadline)}</td>
+                            <td className="p-4 text-gray-400 text-center dark:text-secondary-50">{index + 1}</td>
+                            <td className="p-4 font-medium text-gray-800 text-center dark:text-secondary-50">{shortenText(project.title, 30)}</td>
+                            <td className="p-4 text-gray-600 text-center dark:text-secondary-50">{project.category.title}</td>
+                            <td className="p-4 text-gray-800 text-center dark:text-secondary-50">{toFarsiNumber(project.budget)}</td>
+                            <td className="p-4 text-gray-600 text-center dark:text-secondary-50">{toLocalDateShort(project.deadline)}</td>
                             <td className="p-4 text-center">
                                 <div className="flex flex-wrap justify-center gap-1.5">
                                     {project.tags.map((tag) => (
                                         <span
                                             key={tag}
-                                            className="rounded-full bg-primary-100/50 px-2.5 py-0.5 text-xs text-primary-600"
+                                            className="rounded-full dark:text-secondary-50 bg-primary-100/50 px-2.5 py-0.5 text-xs text-primary-600"
                                         >
                                             {tag}
                                         </span>
@@ -84,7 +84,7 @@ function ProjectsTable() {
                             </td>
                             <td className="p-4">
                                 <div className="flex items-center justify-center gap-2">
-                                    <span className="text-gray-700 text-sm">{project.freelancer ? project.freelancer.name : "-"}</span>
+                                    <span className="text-gray-700 dark:text-secondary-50 text-sm">{project.freelancer ? project.freelancer.name : "-"}</span>
                                 </div>
                             </td>
                             <td className="p-4 text-center">
