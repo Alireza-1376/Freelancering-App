@@ -6,7 +6,6 @@ import { Toaster } from "react-hot-toast";
 import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
 import Home from "./pages/Home";
-import AppLayout from "./ui/AppLayout";
 import Owner from "./pages/Dashboard";
 import Projects from "./pages/projects";
 import Project from "./pages/Project";
@@ -14,7 +13,7 @@ import OwnerSidebar from "./features/owner/OwnerSidebar";
 import FreelancerSidebar from "./features/freelancer/FreelancerSidebar";
 import FreelancerDashboard from "./features/freelancer/FreelancerDashboard";
 import FreelancerProjects from "./features/freelancer/FreelancerProjects";
-import FreelancerProposals from "./features/freelancer/FreelancerProposals";
+import Proposals from "./pages/Proposals";
 
 
 
@@ -40,7 +39,7 @@ function App() {
             <Route index element={<Navigate to="dashboard" />} />
             <Route path="dashboard" element={<FreelancerDashboard />} />
             <Route path="projects" element={<FreelancerProjects />} />
-            <Route path="proposals" element={<FreelancerProposals />} />
+            <Route path="proposals" element={<Proposals />} />
           </Route>
           <Route path="/" element={<Home />} />
           <Route path="*" element={<NotFound />} />
