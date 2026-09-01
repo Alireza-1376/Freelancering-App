@@ -7,7 +7,7 @@ function Modal({ open, title, close, children }) {
         <div>
             {open &&
                 <div className="backdrop-blur-sm bg-secondary-900/20  fixed inset-0 w-full h-screen z-40">
-                    <div ref={ref} className="w-[90%] sm:w-100 fixed top-4 dark:shadow-lg dark:shadow-secondary-500 dark:bg-secondary-700 dark:text-secondary-50 sm:top-1/2 left-1/2 sm:-translate-y-1/2 -translate-x-1/2 z-50 bg-white rounded-md shadow">
+                    <div ref={ref} className="w-[90%] sm:w-120 fixed top-4 dark:shadow-lg dark:shadow-secondary-500 dark:bg-secondary-700 dark:text-secondary-50 sm:top-1/2 left-1/2 sm:-translate-y-1/2 -translate-x-1/2 z-50 bg-white rounded-md shadow">
                         {/* Header */}
                         <div className="p-4 overflow-auto max-h-[90vh] scrollbar-thin">
                             <div className="flex items-center justify-between border-b border-secondary-200 pb-4 mb-6">

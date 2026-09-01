@@ -8,6 +8,7 @@ export default function useClickOutside(close) {
             if (!ref.current) return;
 
             const clickedInsideModal = ref.current.contains(e.target);
+            console.log(clickedInsideModal)
             const clickedInsideCalendar =e.target.closest(".rmdp-wrapper");
             if (!clickedInsideModal && !clickedInsideCalendar) {
                 close();

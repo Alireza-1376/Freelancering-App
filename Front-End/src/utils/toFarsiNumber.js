@@ -3,7 +3,7 @@ export default function toFarsiNumber(n) {
     const formattedNumber = n.toLocaleString('en-US');
     const farsiPrice = formattedNumber.toString().replace(/\d/g, x => farsiDigits[x])
 
-    return farsiPrice
+    return farsiPrice;
 }
 
 
