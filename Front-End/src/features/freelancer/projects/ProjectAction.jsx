@@ -3,7 +3,7 @@ import Modal from "../../../ui/Modal";
 import CreateProposal from "./CreateProposal";
 import { useState } from "react";
 
-function ProjectAction({project}) {
+function ProjectAction({ project }) {
     const [open, setOpen] = useState(false)
     return (
         <div>
@@ -15,7 +15,7 @@ function ProjectAction({project}) {
                 close={() => { setOpen(false) }}
                 title={`درخواست انجام پروژه ${project.title}`}
             >
-                <CreateProposal projectId={project._id}/>
+                <CreateProposal projectId={project._id} close={() => { setOpen(false) }} />
             </Modal>
         </div>
     )

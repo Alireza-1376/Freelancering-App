@@ -14,6 +14,7 @@ import FreelancerSidebar from "./features/freelancer/FreelancerSidebar";
 import FreelancerDashboard from "./features/freelancer/FreelancerDashboard";
 import FreelancerProjects from "./features/freelancer/FreelancerProjects";
 import Proposals from "./pages/Proposals";
+import ProtectedRoute from "./ui/ProtectedRoute";
 
 
 
@@ -29,13 +30,21 @@ function App() {
           <Route path="/auth" element={<Auth />} />
 
           <Route path="/complete-profile" element={<Profile />} />
-          <Route path="/owner" element={<OwnerSidebar />}>
+          <Route path="/owner" element={
+            <ProtectedRoute>
+              <OwnerSidebar />
+            </ProtectedRoute>
+          }>
             <Route index element={<Navigate to="dashboard" />} />
             <Route path="dashboard" element={<Owner />} />
             <Route path="projects" element={<Projects />} />
             <Route path="projects/:id" element={<Project />} />
           </Route>
-          <Route path="/freelancer" element={<FreelancerSidebar />}>
+          <Route path="/freelancer" element={
+            <ProtectedRoute>
+              <FreelancerSidebar />
+            </ProtectedRoute>
+          }>
             <Route index element={<Navigate to="dashboard" />} />
             <Route path="dashboard" element={<FreelancerDashboard />} />
             <Route path="projects" element={<FreelancerProjects />} />

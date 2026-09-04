@@ -26,9 +26,7 @@ function ProjectsTable() {
     if (isLoading) {
         return <Loading height={60} width={60} />
     }
-    if (projects.length == 0) {
-        return <h2>پروژه ای یافت نشد</h2>
-    }
+
 
     return (
         <>
@@ -47,98 +45,100 @@ function ProjectsTable() {
                     </Modal>
                 </div>
             </div>
-            <Table>
-                <Table.Header>
-                    <Table.RowHead>
-                        <th className="p-4 font-medium text-center dark:text-secondary-50">#</th>
-                        <th className="p-4 font-medium text-center dark:text-secondary-50">عنوان پروژه</th>
-                        <th className="p-4 font-medium text-center dark:text-secondary-50">دسته‌بندی</th>
-                        <th className="p-4 font-medium text-center dark:text-secondary-50">بودجه</th>
-                        <th className="p-4 font-medium text-center dark:text-secondary-50">ددلاین</th>
-                        <th className="p-4 font-medium text-center dark:text-secondary-50">تگ‌ها</th>
-                        <th className="p-4 font-medium text-center dark:text-secondary-50">فریلنسر</th>
-                        <th className="p-4 font-medium text-center dark:text-secondary-50">وضعیت</th>
-                        <th className="p-4 font-medium text-center dark:text-secondary-50">عملیات</th>
-                        <th className="p-4 font-medium text-center dark:text-secondary-50">درخواست ها</th>
-                    </Table.RowHead>
-                </Table.Header>
-                <Table.Body>
-                    {projects.map((project, index) => (
-                        <Table.RowBody key={project._id}>
-                            <td className="p-4 text-gray-400 text-center dark:text-secondary-50">{index + 1}</td>
-                            <td className="p-4 font-medium text-gray-800 text-center dark:text-secondary-50">{shortenText(project.title, 30)}</td>
-                            <td className="p-4 text-gray-600 text-center dark:text-secondary-50">{project.category.title}</td>
-                            <td className="p-4 text-gray-800 text-center dark:text-secondary-50">{toFarsiNumber(project.budget)}</td>
-                            <td className="p-4 text-gray-600 text-center dark:text-secondary-50">{toLocalDateShort(project.deadline)}</td>
-                            <td className="p-4 text-center">
-                                <div className="flex flex-wrap justify-center gap-1.5">
-                                    {project.tags.map((tag) => (
-                                        <span
-                                            key={tag}
-                                            className="rounded-full dark:text-secondary-50 bg-primary-100/50 px-2.5 py-0.5 text-xs text-primary-600"
-                                        >
-                                            {tag}
-                                        </span>
-                                    ))}
-                                </div>
-                            </td>
-                            <td className="p-4">
-                                <div className="flex items-center justify-center gap-2">
-                                    <span className="text-gray-700 dark:text-secondary-50 text-sm">{project.freelancer ? project.freelancer.name : "-"}</span>
-                                </div>
-                            </td>
-                            <td className="p-4 text-center">
-                                <span
-                                    className={`inline-block rounded-full px-3 py-1 text-xs font-medium`}
-                                >
-                                    <StatusToggle project={project} />
-                                </span>
-                            </td>
-                            <td className="p-4">
-                                <div className="flex items-center justify-center gap-2 text-primary-800">
-                                    <>
-                                        <button onClick={(e) => { e.stopPropagation(); setEditProjectId(project._id) }} className="cursor-pointer">
-                                            <CiEdit size={22} />
-                                        </button>
-                                        <Modal
-                                            open={editProjectId == project._id}
-                                            title={`ویرایش ${project.title}`}
-                                            close={() => { setEditProjectId(null) }}>
-                                            <CreateProjectForm projectToEdit={project} close={() => { setEditProjectId(null) }} />
-                                        </Modal>
-                                    </>
-                                    <>
-                                        <button onClick={(e) => { e.stopPropagation(); setDeleteProjectId(project._id) }} className="cursor-pointer text-error">
-                                            <IoTrashOutline size={20} />
-                                        </button>
-                                        <Modal
-                                            open={deleteProjectId == project._id}
-                                            title={`حذف ${project.title}`}
-                                            close={() => { setDeleteProjectId(null) }}>
-                                            <ConfirmDelete
-                                                title={project.title}
-                                                onConfirm={() => {
-                                                    mutateAsync(project._id, {
-                                                        onSuccess: () => {
-                                                            setDeleteProjectId(null)
-                                                        }
-                                                    })
-                                                }}
-                                                onClose={() => { setDeleteProjectId(null) }}
-                                            />
-                                        </Modal>
-                                    </>
-                                </div>
-                            </td>
-                            <td className="">
-                                <Link to={project._id}>
-                                    <IoEye className="w-5 h-5 mx-auto text-primary-800" />
-                                </Link>
-                            </td>
-                        </Table.RowBody>
-                    ))}
-                </Table.Body>
-            </Table>
+            {projects.length == 0 ? <h2 className="font-Vazir-Bold text-center">پروژه ای یافت نشد</h2> :
+                <Table>
+                    <Table.Header>
+                        <Table.RowHead>
+                            <th className="p-4 font-medium text-center dark:text-secondary-50">#</th>
+                            <th className="p-4 font-medium text-center dark:text-secondary-50">عنوان پروژه</th>
+                            <th className="p-4 font-medium text-center dark:text-secondary-50">دسته‌بندی</th>
+                            <th className="p-4 font-medium text-center dark:text-secondary-50">بودجه</th>
+                            <th className="p-4 font-medium text-center dark:text-secondary-50">ددلاین</th>
+                            <th className="p-4 font-medium text-center dark:text-secondary-50">تگ‌ها</th>
+                            <th className="p-4 font-medium text-center dark:text-secondary-50">فریلنسر</th>
+                            <th className="p-4 font-medium text-center dark:text-secondary-50">وضعیت</th>
+                            <th className="p-4 font-medium text-center dark:text-secondary-50">عملیات</th>
+                            <th className="p-4 font-medium text-center dark:text-secondary-50">درخواست ها</th>
+                        </Table.RowHead>
+                    </Table.Header>
+                    <Table.Body>
+                        {projects.map((project, index) => (
+                            <Table.RowBody key={project._id}>
+                                <td className="p-4 text-gray-400 text-center dark:text-secondary-50">{index + 1}</td>
+                                <td className="p-4 font-medium text-gray-800 text-center dark:text-secondary-50">{shortenText(project.title, 30)}</td>
+                                <td className="p-4 text-gray-600 text-center dark:text-secondary-50">{project.category.title}</td>
+                                <td className="p-4 text-gray-800 text-center dark:text-secondary-50">{toFarsiNumber(project.budget)}</td>
+                                <td className="p-4 text-gray-600 text-center dark:text-secondary-50">{toLocalDateShort(project.deadline)}</td>
+                                <td className="p-4 text-center">
+                                    <div className="flex flex-wrap justify-center gap-1.5">
+                                        {project.tags.map((tag) => (
+                                            <span
+                                                key={tag}
+                                                className="rounded-full dark:text-secondary-50 bg-primary-100/50 px-2.5 py-0.5 text-xs text-primary-600"
+                                            >
+                                                {tag}
+                                            </span>
+                                        ))}
+                                    </div>
+                                </td>
+                                <td className="p-4">
+                                    <div className="flex items-center justify-center gap-2">
+                                        <span className="text-gray-700 dark:text-secondary-50 text-sm">{project.freelancer ? project.freelancer.name : "-"}</span>
+                                    </div>
+                                </td>
+                                <td className="p-4 text-center">
+                                    <span
+                                        className={`inline-block rounded-full px-3 py-1 text-xs font-medium`}
+                                    >
+                                        <StatusToggle project={project} />
+                                    </span>
+                                </td>
+                                <td className="p-4">
+                                    <div className="flex items-center justify-center gap-2 text-primary-800">
+                                        <>
+                                            <button onClick={(e) => { e.stopPropagation(); setEditProjectId(project._id) }} className="cursor-pointer">
+                                                <CiEdit size={22} />
+                                            </button>
+                                            <Modal
+                                                open={editProjectId == project._id}
+                                                title={`ویرایش ${project.title}`}
+                                                close={() => { setEditProjectId(null) }}>
+                                                <CreateProjectForm projectToEdit={project} close={() => { setEditProjectId(null) }} />
+                                            </Modal>
+                                        </>
+                                        <>
+                                            <button onClick={(e) => { e.stopPropagation(); setDeleteProjectId(project._id) }} className="cursor-pointer text-error">
+                                                <IoTrashOutline size={20} />
+                                            </button>
+                                            <Modal
+                                                open={deleteProjectId == project._id}
+                                                title={`حذف ${project.title}`}
+                                                close={() => { setDeleteProjectId(null) }}>
+                                                <ConfirmDelete
+                                                    title={project.title}
+                                                    onConfirm={() => {
+                                                        mutateAsync(project._id, {
+                                                            onSuccess: () => {
+                                                                setDeleteProjectId(null)
+                                                            }
+                                                        })
+                                                    }}
+                                                    onClose={() => { setDeleteProjectId(null) }}
+                                                />
+                                            </Modal>
+                                        </>
+                                    </div>
+                                </td>
+                                <td className="">
+                                    <Link to={project._id}>
+                                        <IoEye className="w-5 h-5 mx-auto text-primary-800" />
+                                    </Link>
+                                </td>
+                            </Table.RowBody>
+                        ))}
+                    </Table.Body>
+                </Table>
+            }
         </>
     );
 

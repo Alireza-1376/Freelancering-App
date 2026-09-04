@@ -42,7 +42,7 @@ function ChangeStatus({ proposalId }) {
             ...data,
             status: Number(data.status)
         };
-        mutateAsync({ id: proposalId, data: newData }, {
+        mutateAsync({ proposalId: proposalId, projectId: id, ...newData }, {
             onSuccess: () => {
                 queryClient.invalidateQueries({ queryKey: ["project", id] })
                 setOpen(false)
@@ -80,7 +80,7 @@ function ChangeStatus({ proposalId }) {
                                     defaultOption="انتخاب وضعیت"
                                 />
                                 <InputError name="status" />
-                                {isPending  ? <div className="mt-4"><Loading width={50} height={40}/></div> : <button type="submit" className="bg-primary-700 mt-4 text-white w-full p-2 rounded-lg cursor-pointer font-Vazir-Bold hover:shadow-lg hover:shadow-primary-200 transition-all duration-300">تایید</button>}
+                                {isPending ? <div className="mt-4"><Loading width={50} height={40} /></div> : <button type="submit" className="bg-primary-700 mt-4 text-white w-full p-2 rounded-lg cursor-pointer font-Vazir-Bold hover:shadow-lg hover:shadow-primary-200 transition-all duration-300">تایید</button>}
                             </Form>
                         </Modal>
                     </div>

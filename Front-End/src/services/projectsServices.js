@@ -4,8 +4,8 @@ export const getOwnerProjects = () => {
     return http.get("/project/owner-projects").then(data => data.data)
 }
 
-export const getProjects = () => {
-    return http.get("/project/list").then(data => data.data)
+export const getProjects = (qs) => {
+    return http.get(`/project/list${qs}`).then(data => data.data)
 }
 
 export const deleteOwnerProject = (id) => {

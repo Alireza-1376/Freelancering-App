@@ -18,7 +18,6 @@ const STATUS = [
 ]
 
 function ProposalsTable({ proposals }) {
-    
     return (
         <Table>
             <Table.Header>

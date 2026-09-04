@@ -5,6 +5,10 @@ import Loading from "../ui/Loading"
 function Proposals() {
     const { data, isLoading } = useProposals()
     const { proposals } = data ? data.data : []
+
+    if (proposals?.length == 0) {
+        return <h2 className="text-xl font-Vazir-Bold">درخواست وجود ندارد</h2>
+    }
     return (
         <div className="pt-2 space-y-4">
             <div>
