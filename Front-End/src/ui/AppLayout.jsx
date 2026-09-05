@@ -1,16 +1,22 @@
+import { cloneElement, useState } from "react";
 import { Outlet } from "react-router-dom";
 import Header from "./Header";
 
 function AppLayout({ children }) {
+    const [isSidebarOpen, setIsSidebarOpen] = useState(false)
+
     return (
-        <div className="grid dark:bg-secondary-700 dark:text-secondary-0 grid-cols-[15rem_1fr] grid-rows-[auto_1fr] h-screen">
-            {children}
-            <Header />
-            <div className="container mx-auto sm:max-w-6xl overflow-auto p-4">
+        <div className="min-h-screen dark:bg-secondary-700 dark:text-secondary-0">
+            {cloneElement(children, {
+                isOpen: isSidebarOpen,
+                onClose: () => setIsSidebarOpen(false),
+            })}
+            <Header onMenuClick={() => setIsSidebarOpen((isOpen) => !isOpen)} />
+            <main className="min-h-[calc(100vh-4.5rem)] overflow-auto p-4 md:mr-60">
                 <div className="">
                     <Outlet />
                 </div>
-            </div>
+            </main>
         </div>
     )
 }

@@ -4,7 +4,7 @@ import Loading from "./Loading";
 
 function ProtectedRoute({ children }) {
     const navigete = useNavigate()
-    const { user, isLoading, authentication, authorized } = useAuthorize();
+    const { user, isLoading, authentication, authorized, isVerify } = useAuthorize();
     if (isLoading) {
         return <div className="flex justify-center items-center w-screen h-screen bg-secondary-100">
             <Loading />
@@ -13,7 +13,11 @@ function ProtectedRoute({ children }) {
     if (!authentication && !isLoading) {
         navigete("/auth")
     }
-    
+
+    if (!isVerify && !isLoading) {
+        navigete("/not-access", { replace: true })
+    }
+
     if (authentication && !authorized) {
         navigete("/not-access", { replace: true })
     }

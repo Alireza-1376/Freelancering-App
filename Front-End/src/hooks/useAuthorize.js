@@ -6,13 +6,16 @@ export default function useAuthorize() {
     const location = useLocation();
 
     let authentication = false;
-
     if (user) {
         authentication = true
     }
 
-    let authorized = false;
+    let isVerify = false;
+    if (user && user.status == 2) {
+        isVerify = true;
+    }
 
+    let authorized = false;
     if (location.pathname.includes("freelancer")) {
         if (user && user.role == "FREELANCER") {
             authorized = true
@@ -30,5 +33,5 @@ export default function useAuthorize() {
     }
 
 
-    return { user, isLoading, authentication, authorized }
+    return { user, isLoading, authentication, authorized, isVerify }
 }

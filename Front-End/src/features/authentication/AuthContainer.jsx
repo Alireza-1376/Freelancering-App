@@ -4,12 +4,28 @@ import CheckOtp from "./CheckOtp";
 import { useMutation } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import { getOtp } from "../../services/authServices";
+import useUser from "./useUser";
+import { useNavigate } from "react-router-dom";
 
 const TIMER = 90;
 
 function AuthContainer() {
     const [step, setStep] = useState(1);
     const [time, setTime] = useState(TIMER);
+    const navigate = useNavigate();
+    const { user } = useUser();
+
+    if (user) {
+        if (user.role == "ADMIN") {
+            navigate("/admin")
+        }
+        if (user.role == "FREELANCER") {
+            navigate("/freelancer")
+        }
+        if (user.role == "OWNER") {
+            navigate("/owner")
+        }
+    }
 
     const { isPending, error, data, mutateAsync } = useMutation({
         mutationFn: getOtp

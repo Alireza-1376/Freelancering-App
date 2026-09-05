@@ -19,7 +19,6 @@ function CheckOtp({ phoneNumber, setStep, getOtpHandler, otpData, time, setTime 
     })
     const checkOtpHandler = async (e) => {
         e.preventDefault();
-
         try {
             const response = await mutateAsync({ phoneNumber, otp })
             toast.success(response.data.data.message)
@@ -36,6 +35,9 @@ function CheckOtp({ phoneNumber, setStep, getOtpHandler, otpData, time, setTime 
             }
             if (response.data.data.user.role == "FREELANCER") {
                 navigate("/freelancer")
+            }
+            if (response.data.data.user.role == "ADMIN") {
+                navigate("/admin")
             }
         } catch (error) {
             toast.error(error.response.data.message)

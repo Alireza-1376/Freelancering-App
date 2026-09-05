@@ -19,3 +19,11 @@ export const getUser = () => {
 export const logout = () => {
     return http.post("user/logout").then((data) => data.data)
 }
+
+export const getUsers = () => {
+    return http.get("/admin/user/list").then((data) => data.data.data)
+}
+
+export const changeUsersStatus = ({userId , data}) => {
+    return http.patch(`/admin/user/verify/${userId}` , data).then((data)=>data.data)
+}

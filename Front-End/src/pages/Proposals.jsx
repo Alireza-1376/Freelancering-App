@@ -12,7 +12,7 @@ function Proposals() {
     return (
         <div className="pt-2 space-y-4">
             <div>
-                <h2 className="text-xl font-Vazir-Bold">درخواست های شما</h2>
+                <h2 className="text-xl font-Vazir-Bold">لیست درخواست ها</h2>
             </div>
             {isLoading ? <Loading /> :
                 <div>
